@@ -1,25 +1,38 @@
 public class WordlePlay {
 
+   public void play() {
+       WordleLogic wordle = new WordleLogic();
+       WordleGraphics graphics = new WordleGraphics();
 
-   public void play(){
-       WordleLogic wordle = new WordleLogic(); //set secret, guess
-       for (int i = 0; i < 6; i++){
-           //ask for input, set that as "guess" of the object we r in
+
+       for (int i = 0; i < 6; i++) {
            wordle.guessAgain();
            wordle.findGreens();
            wordle.findYellows();
            wordle.findGrays();
-          
+
+           graphics.updateRow(wordle.getGuess(), wordle.getBoard());
+
+
            System.out.print(wordle.getGuess() + ": ");
            System.out.println(wordle.getBoard());
-           if((wordle.getUpdatedSecret()).equals("_____"))
+           if ((wordle.getUpdatedSecret()).equals("_____")) {
                break;
+           }
        }
+
        System.out.println(wordle.getUpdatedSecret());
        System.out.println(wordle.getGuess());
-       System.out.println(wordle.getSecret());
+
+       if ((wordle.getUpdatedSecret()).equals("_____")) {
+           System.out.println("Congratulations, you got the word! It was " + wordle.getSecret() + ".");
+       } else {
+           System.out.println("Out of guesses! The word was " + wordle.getSecret() + ".");
+       }
    }
 }
+
+
 
 
 
