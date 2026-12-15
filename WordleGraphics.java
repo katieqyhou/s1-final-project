@@ -2,14 +2,24 @@ import java.awt.*;
 import javax.swing.*;
 import java.util.ArrayList;
 
+
+
+
 public class WordleGraphics extends JPanel {
+
 
    private int myWindowWidth = 700;
    private int myWindowHeight = 850;
 
+
+
+
+   // Store the colors (0, 1, 2) and letters for all 6 guesses
    private int[][] allColors = new int[6][5];
    private String[][] allLetters = new String[6][5];
    private int currentRow = 0;
+
+
 
 
    public WordleGraphics() {
@@ -19,6 +29,7 @@ public class WordleGraphics extends JPanel {
        easel.add(this);
        easel.setVisible(true);
    }
+
 
    public void updateRow(String guess, ArrayList<Integer> board) {
        if (currentRow < 6) {
@@ -32,8 +43,11 @@ public class WordleGraphics extends JPanel {
    }
 
 
+
+
    public void paintComponent(Graphics g) {
        super.paintComponent(g);
+
 
        for (int row = 0; row < 6; row++) {
            for (int col = 0; col < 5; col++) {
@@ -68,16 +82,23 @@ public class WordleGraphics extends JPanel {
    }
 
 
+
+
    public void fillGray(Graphics g, int x1, int y1, int width, int height) {
        g.setColor(Color.gray);
        g.fillRect(x1, y1, width, height);
    }
 
 
+
+
    public void fillYellow(Graphics g, int x1, int y1, int width, int height) {
        g.setColor(Color.yellow);
        g.fillRect(x1, y1, width, height);
    }
+
+
+
 
    public void fillGreen(Graphics g, int x1, int y1, int width, int height) {
        g.setColor(Color.green);

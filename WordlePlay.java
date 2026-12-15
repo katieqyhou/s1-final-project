@@ -4,7 +4,6 @@ public class WordlePlay {
        WordleLogic wordle = new WordleLogic();
        WordleGraphics graphics = new WordleGraphics();
 
-
        for (int i = 0; i < 6; i++) {
            wordle.guessAgain();
            wordle.findGreens();
@@ -13,13 +12,13 @@ public class WordlePlay {
 
            graphics.updateRow(wordle.getGuess(), wordle.getBoard());
 
-
            System.out.print(wordle.getGuess() + ": ");
            System.out.println(wordle.getBoard());
            if ((wordle.getUpdatedSecret()).equals("_____")) {
                break;
            }
        }
+
 
        System.out.println(wordle.getUpdatedSecret());
        System.out.println(wordle.getGuess());

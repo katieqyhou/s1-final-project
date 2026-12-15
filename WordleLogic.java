@@ -6,7 +6,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-
 public class WordleLogic {
    private String guess;
    private String secret;
@@ -15,13 +14,14 @@ public class WordleLogic {
 
 
    public WordleLogic() {
-        //testing some words with three of the same letters.... hmm
+   //test words with three of the same letters...
        // this.secret = "fluff";
        // this.updatedSecret = "fluff";
        board = new ArrayList<Integer>();
        for (int i = 0; i < 5; i++) {
            board.add(0);
        }
+
 
        try {
            List<String> lines = Files.readAllLines(Path.of("Words.txt"));
@@ -44,7 +44,7 @@ public class WordleLogic {
 
        return count > 0;
    }
-
+   
    public void findGreens() {
        // check guess for greens and replace them with _
        for (int i = 0; i < 5; i++) {
@@ -58,6 +58,8 @@ public class WordleLogic {
    }
 
 
+
+
    public void findYellows() {
        // check guess for yellows and replace matched letter in updatedSecret with _
        for (int i = 0; i < 5; i++) {
@@ -65,15 +67,22 @@ public class WordleLogic {
                continue;
            }
 
+
            String u = (this.guess).substring(i, i + 1);
            if (inWord(u, this.updatedSecret)) {
                (this.board).set(i, 1);
+
 
                int pairs = (this.updatedSecret).indexOf(u);
                this.updatedSecret = (this.updatedSecret).substring(0, pairs) + "_" + (this.updatedSecret).substring(pairs + 1);
            }
        }
    }
+
+
+
+
+
 
    public void findGrays() {
 
@@ -85,6 +94,9 @@ public class WordleLogic {
        }
    }
 
+
+
+
    public void guessAgain() {
        // Reset board and updatedSecret for the new guess
        this.updatedSecret = this.secret;
@@ -95,21 +107,35 @@ public class WordleLogic {
    }
 
 
+
+
    public ArrayList<Integer> getBoard() {
        return this.board;
    }
+
+
+
 
    public String getSecret() {
        return this.secret;
    }
 
+
+
+
    public String getGuess() {
        return this.guess;
    }
 
+
+
+
    public String getUpdatedSecret() {
        return this.updatedSecret;
    }
+
+
+
 
    public String askForInput(String q) {
        String s = (String) JOptionPane.showInputDialog(
@@ -121,3 +147,8 @@ public class WordleLogic {
        return s;
    }
 }
+
+
+
+
+
