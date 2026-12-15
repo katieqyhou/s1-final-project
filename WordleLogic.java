@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+
 public class WordleLogic {
    private String guess;
    private String secret;
@@ -14,14 +15,12 @@ public class WordleLogic {
 
 
    public WordleLogic() {
-   //test words with three of the same letters...
        // this.secret = "fluff";
        // this.updatedSecret = "fluff";
        board = new ArrayList<Integer>();
        for (int i = 0; i < 5; i++) {
            board.add(0);
        }
-
 
        try {
            List<String> lines = Files.readAllLines(Path.of("Words.txt"));
@@ -34,6 +33,7 @@ public class WordleLogic {
        }
    }
 
+
    public boolean inWord(String guessIndex, String eitherSecret) {
        int count = 0;
        for (int i = 0; i < 5; i++) {
@@ -44,21 +44,18 @@ public class WordleLogic {
 
        return count > 0;
    }
-   
+
    public void findGreens() {
        // check guess for greens and replace them with _
        for (int i = 0; i < 5; i++) {
            String s = (this.secret).substring(i, i + 1);
            String u = (this.guess).substring(i, i + 1);
-           if (u.equals(s)) {
+           if (inWord(u, this.secret) && u.equals(s)) {
                (this.board).set(i, 2);
                this.updatedSecret = (this.updatedSecret).substring(0, i) + "_" + (this.updatedSecret).substring(i + 1);
            }
        }
    }
-
-
-
 
    public void findYellows() {
        // check guess for yellows and replace matched letter in updatedSecret with _
@@ -79,11 +76,6 @@ public class WordleLogic {
        }
    }
 
-
-
-
-
-
    public void findGrays() {
 
 
@@ -94,9 +86,6 @@ public class WordleLogic {
        }
    }
 
-
-
-
    public void guessAgain() {
        // Reset board and updatedSecret for the new guess
        this.updatedSecret = this.secret;
@@ -106,36 +95,21 @@ public class WordleLogic {
        this.guess = askForInput("Guess: ");
    }
 
-
-
-
    public ArrayList<Integer> getBoard() {
        return this.board;
    }
-
-
-
 
    public String getSecret() {
        return this.secret;
    }
 
-
-
-
    public String getGuess() {
        return this.guess;
    }
 
-
-
-
    public String getUpdatedSecret() {
        return this.updatedSecret;
    }
-
-
-
 
    public String askForInput(String q) {
        String s = (String) JOptionPane.showInputDialog(
